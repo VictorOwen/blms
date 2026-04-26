@@ -1,0 +1,27 @@
+node_modules/
+**/node_modules/
+
+# env
+.env
+**/.env
+.env.local
+
+# build outputs
+dist/
+build/
+**/dist/
+**/build/
+
+# Hardhat
+contracts/cache/
+contracts/artifacts/
+contracts/typechain-types/
+
+# logs
+*.log
+npm-debug.log*
+
+# editor
+.vscode/
+.idea/
+.DS_Store

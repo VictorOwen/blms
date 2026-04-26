@@ -1,0 +1,70 @@
+# BLMS — single-command local stack.
+#   docker compose up --build
+# Then open http://localhost:5173
+
+services:
+  chain:
+    build: ./contracts
+    image: blms-chain
+    container_name: blms-chain
+    ports:
+      - "8545:8545"
+
+  deployer:
+    build: ./contracts
+    image: blms-chain
+    container_name: blms-deployer
+    depends_on:
+      - chain
+    environment:
+      - HARDHAT_RPC=http://chain:8545
+    volumes:
+      - shared-config:/shared
+    # The script polls the chain until it answers, so we don't need a healthcheck.
+    command: ["bash", "/app/docker/deploy.sh"]
+    restart: "no"
+
+  backend:
+    build: ./backend
+    image: blms-backend
+    container_name: blms-backend
+    depends_on:
+      deployer:
+        condition: service_completed_successfully
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - NODE_ENV=development
+      - DB_DIALECT=sqlite
+      - DB_STORAGE=/data/dev.sqlite
+      - JWT_SECRET=docker-dev-secret-change-me
+      - NONCE_TTL_SECONDS=300
+      - RPC_URL=http://chain:8545
+      - CHAIN_ID=31337
+    volumes:
+      - shared-config:/shared:ro
+      - backend-data:/data
+      - backend-uploads:/app/uploads
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: blms-frontend
+    container_name: blms-frontend
+    depends_on:
+      deployer:
+        condition: service_completed_successfully
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:4000
+      - VITE_CHAIN_ID=31337
+    volumes:
+      - shared-config:/shared:ro
+    restart: unless-stopped
+
+volumes:
+  shared-config:
+  backend-data:
+  backend-uploads:

@@ -1,0 +1,296 @@
+{
+  "contractName": "VerificationContract",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "registryAddress",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "tokenId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getVerifiedTitleById",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "exists",
+              "type": "bool"
+            },
+            {
+              "internalType": "address",
+              "name": "currentOwner",
+              "type": "address"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "string",
+                  "name": "titleNumber",
+                  "type": "string"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "size",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "enum ITitleRegistry.SizeUnit",
+                  "name": "sizeUnit",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "int256",
+                  "name": "latitude",
+                  "type": "int256"
+                },
+                {
+                  "internalType": "int256",
+                  "name": "longitude",
+                  "type": "int256"
+                },
+                {
+                  "internalType": "int256",
+                  "name": "altitude",
+                  "type": "int256"
+                },
+                {
+                  "internalType": "string",
+                  "name": "village",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "documentCid",
+                  "type": "string"
+                },
+                {
+                  "internalType": "address",
+                  "name": "registeredBy",
+                  "type": "address"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "registeredAt",
+                  "type": "uint256"
+                }
+              ],
+              "internalType": "struct ITitleRegistry.Title",
+              "name": "title",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "address",
+                  "name": "owner",
+                  "type": "address"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "timestamp",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "bytes32",
+                  "name": "reason",
+                  "type": "bytes32"
+                }
+              ],
+              "internalType": "struct ITitleRegistry.OwnershipEntry[]",
+              "name": "history",
+              "type": "tuple[]"
+            }
+          ],
+          "internalType": "struct VerificationContract.VerifiedTitle",
+          "name": "result",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "titleNumber",
+          "type": "string"
+        }
+      ],
+      "name": "getVerifiedTitleByNumber",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "exists",
+              "type": "bool"
+            },
+            {
+              "internalType": "address",
+              "name": "currentOwner",
+              "type": "address"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "string",
+                  "name": "titleNumber",
+                  "type": "string"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "size",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "enum ITitleRegistry.SizeUnit",
+                  "name": "sizeUnit",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "int256",
+                  "name": "latitude",
+                  "type": "int256"
+                },
+                {
+                  "internalType": "int256",
+                  "name": "longitude",
+                  "type": "int256"
+                },
+                {
+                  "internalType": "int256",
+                  "name": "altitude",
+                  "type": "int256"
+                },
+                {
+                  "internalType": "string",
+                  "name": "village",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "documentCid",
+                  "type": "string"
+                },
+                {
+                  "internalType": "address",
+                  "name": "registeredBy",
+                  "type": "address"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "registeredAt",
+                  "type": "uint256"
+                }
+              ],
+              "internalType": "struct ITitleRegistry.Title",
+              "name": "title",
+              "type": "tuple"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "address",
+                  "name": "owner",
+                  "type": "address"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "timestamp",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "bytes32",
+                  "name": "reason",
+                  "type": "bytes32"
+                }
+              ],
+              "internalType": "struct ITitleRegistry.OwnershipEntry[]",
+              "name": "history",
+              "type": "tuple[]"
+            }
+          ],
+          "internalType": "struct VerificationContract.VerifiedTitle",
+          "name": "result",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "registry",
+      "outputs": [
+        {
+          "internalType": "contract ITitleRegistry",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalTitles",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "titleNumber",
+          "type": "string"
+        }
+      ],
+      "name": "verifyTitleNumber",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "exists",
+          "type": "bool"
+        },
+        {
+          "internalType": "address",
+          "name": "currentOwner",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ]
+}
